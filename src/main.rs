@@ -83,11 +83,8 @@ impl Render for CandleApp {
                         .bearish(bearish)
                         .tick_margin(2)
                         .tooltip_title(|d: &Candle| format!("Date: {}", d.date).into())
-                        .tooltip_value(|d: &Candle, idx, _| {
-                            let v = [d.open, d.high, d.low, d.close][idx];
-                            format!("{v:.2}").into()
-                        })
-                        .tooltip_value_color(move |d: &Candle, _, _| if d.close >= d.open { bullish } else { bearish }),
+                        .tooltip_value(|_, v| format!("{v:.2}").into())
+                        .tooltip_value_color(|move |d: &Candle, _, _| if d.close >= d.open { bullish } else { bearish }),
                 ).h(px(360.)),
             )
             .child(
@@ -167,7 +164,7 @@ fn main() {
             window_bounds: Some(WindowBounds::Windowed(Bounds::centered(None, size(px(1100.), px(760.)), cx))),
             ..Default::default()
         };
-        gpui_kit::open_window(opts, cx, |_, cx| cx.new(|_| CandleApp::new()))
+        gpui_kit::open_window(opts, cx, |_window, cx| cx.new(|_| CandleApp::new()))
             .expect("failed to open window");
         cx.activate(true);
     });
