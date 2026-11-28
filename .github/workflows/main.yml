@@ -15,3 +15,9 @@ jobs:
         run: cargo check --verbose
       - name: Cargo build release
         run: cargo build --release --verbose
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: candlestick-demo-windows
+          path: target/release/candlestick-demo.exe
+          if-no-files-found: error
