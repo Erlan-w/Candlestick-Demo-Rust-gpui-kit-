@@ -1,0 +1,7 @@
+[package]
+name = "candlestick-demo"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+gpui-kit = "0.11.0"
