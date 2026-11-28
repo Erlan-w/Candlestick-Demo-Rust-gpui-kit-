@@ -84,7 +84,7 @@ impl Render for CandleApp {
                         .tick_margin(2)
                         .tooltip_title(|d: &Candle| format!("Date: {}", d.date).into())
                         .tooltip_value(|_, v| format!("{v:.2}").into())
-                        .tooltip_value_color(|move |d: &Candle, _, _| if d.close >= d.open { bullish } else { bearish }),
+                        .tooltip_value_color(move |d: &Candle, _, _| if d.close >= d.open { bullish } else { bearish }),
                 ).h(px(360.)),
             )
             .child(
