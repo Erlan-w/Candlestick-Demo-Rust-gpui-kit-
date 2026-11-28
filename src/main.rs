@@ -72,7 +72,7 @@ impl Render for CandleApp {
                     .child(div().text_sm().text_color(muted).child(self.crossover_note.clone())),
             )
             .child(
-                panel("Candlestick", cx,
+                div().h(px(360.)).child(panel("Candlestick", cx,
                     CandlestickChart::new(self.candles.clone())
                         .x(|d: &Candle| d.date.clone())
                         .open(|d: &Candle| d.open)
@@ -83,12 +83,15 @@ impl Render for CandleApp {
                         .bearish(bearish)
                         .tick_margin(2)
                         .tooltip_title(|d: &Candle| format!("Date: {}", d.date).into())
-                        .tooltip_value(|_, v| format!("{v:.2}").into())
+                        .tooltip_value(|d: &Candle, idx, _| {
+                            let v = [d.open, d.high, d.low, d.close][idx];
+                            format!("{v:.2}").into()
+                        })
                         .tooltip_value_color(move |d: &Candle, _, _| if d.close >= d.open { bullish } else { bearish }),
-                ).h(px(360.)),
+                )),
             )
             .child(
-                panel("Close / SMA5 / SMA10 Crossover", cx,
+                div().h(px(260.)).child(panel("Close / SMA5 / SMA10 Crossover", cx,
                     LineChart::new(series)
                         .x(|d: &SeriesPoint| d.date.clone())
                         .y(|d: &SeriesPoint| d.close).stroke(close_color).name("Close")
@@ -101,8 +104,8 @@ impl Render for CandleApp {
                         .y_tick_count(4)
                         .grid_dashed(true)
                         .tooltip_title(|d: &SeriesPoint| format!("Date: {}", d.date).into())
-                        .tooltip_value(|_, v| format!("{v:.2}").into()),
-                ).h(px(260.)),
+                        .tooltip_value(|_: &SeriesPoint, v| format!("{v:.2}").into()),
+                )),
             )
             .child(div().text_xs().text_color(muted).child(
                 "Hover: tooltip + crosshair. SMA5/SMA10 crossover ditandai di judul atas."
